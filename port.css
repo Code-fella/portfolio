@@ -1,0 +1,978 @@
+/* ---------- Design tokens (picked from your photo) ---------- */
+:root {
+    color-scheme: light;
+    --bg:           #F3F1F7;   /* pale lavender, from the shirt highlights */
+    --surface:      #FBFAFD;
+    --line:         #DAD6E6;
+    --outline:      #8A84A4;   /* outlined buttons and route stops */
+    --route-dim:    #AFA9C6;   /* the part of the route still ahead */
+    --ink:          #2A211C;   /* warm dark brown, from the wall and belt */
+    --muted:        #655D6E;
+    --accent:       #4F4D73;   /* deep periwinkle, from the shirt */
+    --accent-hover: #3B3960;
+    --on-accent:    #FFFFFF;
+    --accent-soft:  #E1DEF0;
+    --warm:         #8A5A3B;   /* wood brown, from the wall and trousers */
+    --header-bg:    rgba(243, 241, 247, 0.88);
+    --shadow:       rgba(42, 33, 28, 0.28);
+    --btn-glow:     rgba(79, 77, 115, 0.45);
+    --hero-glow:    #FBFAFD;
+    --tag-green-bg: #ECEFD3;   /* olive, from the foliage */
+    --tag-green:    #5A6420;
+    --tag-warm-bg:  #F1E6DC;
+    --tag-warm:     #7A4A2B;
+
+    --panel: var(--surface);   /* cards and chips */
+    --field: var(--bg);        /* form inputs */
+
+    --header-h: 4.25rem;       /* space reserved for the sticky header when jumping to a section */
+    --avatar-p: 1;             /* 1 at the top of the page, 0 once scrolled (set by port.js) */
+
+    --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --font-body:    "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Dark mode: a deep violet night with bright periwinkle and copper accents */
+/* Dark mode ("bark"): soft, warm brown with lavender and copper accents */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:           #2F2823;
+    --surface:      #3A322C;
+    --line:         #4F443C;
+    --outline:      #8F8174;
+    --route-dim:    #6E6055;
+    --ink:          #F4EDE5;
+    --muted:        #C2B5A8;
+    --accent:       #BDB9EC;
+    --accent-hover: #D3D0F6;
+    --on-accent:    #2A2320;
+    --accent-soft:  #463D4C;
+    --warm:         #DDA87C;
+    --header-bg:    rgba(47, 40, 35, 0.88);
+    --shadow:       rgba(0, 0, 0, 0.45);
+    --btn-glow:     rgba(189, 185, 236, 0.30);
+    --hero-glow:    rgba(221, 168, 124, 0.10);
+    --tag-green-bg: #3C3C26;
+    --tag-green:    #D2DC85;
+    --tag-warm-bg:  #4B3828;
+    --tag-warm:     #EBC29B;
+}
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.text-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 2.5rem, 62rem);
+    margin-inline: auto;
+}
+
+.container.narrow {
+    width: min(100% - 2.5rem, 42rem);
+}
+
+/* ---------- Sticky header ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;   /* the route stays truly centered */
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Route-map navigation ---------- */
+.route {
+    --dot: 14px;          /* size of a stop */
+    --pad: 6px;           /* space above a stop */
+    --n: 4;               /* number of stops */
+
+    position: relative;
+    justify-self: center;
+    width: clamp(15rem, 42vw, 26rem);
+}
+
+.route ol {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.route a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: var(--pad) 0.25rem 0.25rem;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: color 0.15s ease;
+}
+
+.route a:hover,
+.route a[aria-current] {
+    color: var(--ink);
+}
+
+.route a[aria-current] {
+    font-weight: 600;
+}
+
+/* A stop on the line */
+.route .stop {
+    width: var(--dot);
+    height: var(--dot);
+    background: var(--bg);              /* hides the line behind the stop */
+    border: 2px solid var(--outline);
+    border-radius: 50%;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.route a:hover .stop:not(.is-passed) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.route .stop.is-passed {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* The line: dashed where you haven't been, solid where you have (added by port.js) */
+.route .track {
+    position: absolute;
+    left: calc(50% / var(--n));
+    right: calc(50% / var(--n));
+    top: calc(var(--pad) + var(--dot) / 2 - 1px);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--route-dim) 0 6px, transparent 6px 11px);
+}
+
+.route .fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* The "you are here" marker rides along this lane as you scroll (added by port.js) */
+.route .lane {
+    position: absolute;
+    left: calc(50% / var(--n));
+    right: calc(50% / var(--n));
+    top: calc(var(--pad) + var(--dot) / 2);
+    height: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.route .traveler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 10px -4px var(--shadow);
+}
+
+.route .traveler::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--on-accent);
+}
+
+/* ---------- Header tools ---------- */
+.tools {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+/* Moon in light mode, sun in dark mode */
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+/* ---------- Avatar: large at the top, shrinks to its minimum while scrolling ---------- */
+/* ---------- Avatar: large at the top, shrinks to its minimum while scrolling ---------- */
+.avatar {
+    --avatar-min: 44px;   /* the size it settles at */
+    --avatar-max: 88px;   /* the size at the top of the page */
+    --avatar-size: calc(var(--avatar-min) + (var(--avatar-max) - var(--avatar-min)) * var(--avatar-p));
+
+    position: relative;
+    flex: none;
+    display: block;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    /* Keeps the header height constant: the extra size hangs below the bar */
+    margin-bottom: calc(var(--avatar-min) - var(--avatar-size));
+    padding: 3px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--warm));   /* ring in the page colors */
+    box-shadow: 0 6px 16px -8px var(--shadow);
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;   /* keeps the face in frame */
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+}
+
+/* A soft lavender tint over the photo so it sits in the palette */
+.avatar::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, transparent 40%, var(--accent));
+    mix-blend-mode: soft-light;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ---------- Photo zoom ---------- */
+.avatar-zoom {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 5;
+    width: min(17rem, 72vw);
+    aspect-ratio: 4 / 5;
+    padding: 4px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent), var(--warm));
+    box-shadow: 0 28px 50px -18px var(--shadow);
+    transform-origin: 100% 0;          /* grows out of the corner where the avatar sits */
+    transform: scale(0.32);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+                opacity 0.2s ease,
+                visibility 0s linear 0.4s;
+}
+
+.zoom-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.zoom-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    transform: scale(1.25);            /* starts zoomed in and eases out as the photo opens */
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Open: keyboard focus, a tap on touch screens (port.js), or hover on desktop */
+.avatar:focus-visible .avatar-zoom,
+.avatar.is-zoomed .avatar-zoom {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, visibility 0s;
+}
+
+.avatar:focus-visible .zoom-frame img,
+.avatar.is-zoomed .zoom-frame img {
+    transform: scale(1);
+}
+
+@media (hover: hover) {
+    .avatar:hover .avatar-zoom {
+        transform: scale(1);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, visibility 0s;
+    }
+
+    .avatar:hover .zoom-frame img {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-zoom,
+    .zoom-frame img {
+        transition: none;
+    }
+}
+
+.avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;   /* keeps the face in frame */
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+}
+
+/* A soft lavender tint over the photo so it sits in the palette */
+.avatar::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, transparent 40%, var(--accent));
+    mix-blend-mode: soft-light;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+:root[data-theme="dark"] .avatar img {
+    filter: brightness(0.92) saturate(0.95);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.4rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 16px -10px var(--btn-glow);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease,
+                background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 20px -10px var(--btn-glow);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Outlined version for secondary actions */
+.btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--outline);
+    box-shadow: none;
+}
+
+.btn-quiet:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.btn-small {
+    padding: 0.45rem 1rem;
+    font-size: 0.92rem;
+    border-radius: 10px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem);
+    scroll-margin-top: var(--header-h);
+}
+
+.band {
+    --panel: var(--bg);
+    --field: var(--surface);
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+}
+
+.section-head {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.section-head h2 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.section-head p {
+    max-width: 36rem;
+    margin: 0 auto;
+    color: var(--muted);
+}
+
+/* ---------- Shared pieces ---------- */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    padding: 0.25rem 0.9rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Cards are centered */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.card h3 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.card p {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tag-progress {
+    background: var(--tag-green-bg);
+    color: var(--tag-green);
+}
+
+.tag-done {
+    background: var(--tag-warm-bg);
+    color: var(--tag-warm);
+}
+
+/* ---------- Home: content on the left, right side left empty ---------- */
+.Hero {
+    display: flex;
+    align-items: center;   /* centers the text vertically in the first screen */
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    /* Extra top space keeps the enlarged photo clear of the content */
+    padding: clamp(3.75rem, 8vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+    background: radial-gradient(48rem 24rem at 30% 0, var(--hero-glow), transparent);
+}
+
+.Hero .container {
+    width: min(100% - 2.5rem, 62rem);
+}
+
+.Hero .hero-text {
+    max-width: 38rem;
+    text-align: left;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.3rem 0.95rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.status::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--tag-green);
+}
+
+.status:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+}
+
+.Hero h1 {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.3rem, 6vw, 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.Hero p {
+    max-width: 34rem;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+}
+
+.Hero .lead {
+    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.Hero .actions {
+    justify-content: flex-start;
+}
+
+/* ---------- About: diagram on one side, practices on the other ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 1.75rem;
+}
+
+.stack {
+    margin: 0;
+}
+
+.layers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.layers li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    width: calc(100% - var(--i) * 1.5rem);
+    margin-inline: auto;
+    padding: 0.75rem 1.15rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: center;
+    animation: settle 0.5s ease both;
+    animation-delay: calc(var(--i) * 140ms);
+}
+
+.layers strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.layers span {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.layers .core {
+    border-left: 6px solid var(--warm);
+}
+
+.layers .base {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.layers .base strong,
+.layers .base span {
+    color: var(--on-accent);
+}
+
+.layers .base span {
+    opacity: 0.85;
+}
+
+.stack figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+@keyframes settle {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+.practice-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.compact {
+    padding: 0.9rem 1.2rem;
+}
+
+.compact h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.15rem;
+}
+
+.compact p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ---------- Projects ---------- */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.25rem;
+}
+
+.project-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-head h3 {
+    margin: 0;
+}
+
+.project .skills {
+    margin-bottom: 1rem;
+}
+
+.project .skills li {
+    padding: 0.15rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.project .btn {
+    align-self: center;
+    margin-top: auto;
+}
+
+/* Expandable "Under the hood" */
+.more {
+    width: 100%;
+    margin-bottom: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+}
+
+.more summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.more summary::-webkit-details-marker {
+    display: none;
+}
+
+.more summary::after {
+    content: "+";
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+}
+
+.more[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.card .more p {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+}
+
+/* ---------- Contact ---------- */
+/* The form keeps its fields full width and left-aligned for easy typing */
+.form-card {
+    align-items: stretch;
+    padding: 1.25rem 1.5rem 1.5rem;
+    text-align: left;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.field textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.form-actions {
+    text-align: center;
+}
+
+.form-status {
+    min-height: 1.5em;
+    margin: 0.6rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* On phones the route takes the place of the name and stays on one row */
+@media (max-width: 640px) {
+    .site-header {
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+    }
+
+    .brand {
+        display: none;
+    }
+
+    .route {
+        width: 100%;
+        max-width: 22rem;
+    }
+
+    .route a {
+        font-size: 0.75rem;
+    }
+
+    .avatar {
+        --avatar-min: 40px;
+        --avatar-max: 72px;
+    }
+}
+
+@media (max-width: 520px) {
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .layers li {
+        animation: none;
+    }
+
+    .btn,
+    .icon-btn,
+    .status,
+    .more summary::after,
+    .route a,
+    .route .stop {
+        transition: none;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}

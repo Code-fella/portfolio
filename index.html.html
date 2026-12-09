@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joseph Aurelian Businge | Software Developer</title>
+    <meta name="description" content="Software developer building secure applications, reliable APIs and well-structured databases.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="port.css">
+    <script src="port.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home">J. A. Businge</a>
+
+        <nav class="route" id="nav" aria-label="Main">
+            <ol>
+                <li>
+                    <a href="#home" aria-current="true">
+                        <span class="stop" aria-hidden="true"></span>
+                        <span class="label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about">
+                        <span class="stop" aria-hidden="true"></span>
+                        <span class="label">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#projects">
+                        <span class="stop" aria-hidden="true"></span>
+                        <span class="label">Projects</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact">
+                        <span class="stop" aria-hidden="true"></span>
+                        <span class="label">Contact</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="tools">
+            <button class="icon-btn theme-toggle" id="themeToggle" type="button"
+                    aria-label="Dark theme" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                </svg>
+            </button>
+
+            <button class="avatar" id="avatarBtn" type="button" aria-label="Zoom in on my photo">
+    <img class="avatar-img" src="profile.jpg" alt="Portrait of Joseph Aurelian Businge" width="88" height="88">
+    <span class="avatar-zoom" aria-hidden="true">
+        <span class="zoom-frame">
+            <img src="profile-large.jpg" alt="" width="640" height="800" decoding="async">
+        </span>
+    </span>
+</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HOME ===== -->
+        <section class="Hero" id="home">
+            <div class="container">
+                <div class="hero-text">
+                    <a class="status" href="#projects">Currently building a SACCO management system</a>
+
+                    <h1>I build secure software on clean architecture.</h1>
+
+                    <p class="lead">
+                        I'm Joseph Aurelian Businge, a software developer based in Uganda.
+                    </p>
+                    <p>
+                        I design secure applications, reliable APIs and well-structured databases, and I care about code that's still easy to change a year from now.
+                    </p>
+
+                    <div class="actions">
+                        <a class="btn" href="#projects">View my projects</a>
+                        <a class="btn btn-quiet" href="#contact">Get in touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section class="section band" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <h2>About me</h2>
+                    <p>
+                        I'm a developer who builds secure applications and systems with clean architecture, solid databases and working APIs. Here's what I work with.
+                    </p>
+                </div>
+
+                <ul class="skills" aria-label="Languages and runtimes">
+                    <li>C#</li>
+                    <li>Java</li>
+                    <li>TypeScript</li>
+                    <li>Python</li>
+                    <li>Node.js</li>
+                </ul>
+
+                <div class="about-grid">
+                    <figure class="stack">
+                        <ul class="layers">
+                            <li style="--i: 0">
+                                <strong>Controller</strong>
+                                <span>Receives requests, returns responses</span>
+                            </li>
+                            <li class="core" style="--i: 1">
+                                <strong>Service</strong>
+                                <span>Business rules live here</span>
+                            </li>
+                            <li style="--i: 2">
+                                <strong>Repository</strong>
+                                <span>Talks to the data</span>
+                            </li>
+                            <li class="base" style="--i: 3">
+                                <strong>Database</strong>
+                                <span>Stores it safely</span>
+                            </li>
+                        </ul>
+                        <figcaption>How I structure an application</figcaption>
+                    </figure>
+
+                    <div class="practice-list">
+                        <article class="card compact">
+                            <h3>Version control</h3>
+                            <p>Git workflows built on branching strategies, pull requests and collaboration.</p>
+                        </article>
+                        <article class="card compact">
+                            <h3>CI/CD</h3>
+                            <p>GitHub Actions and GitLab CI to automate testing and deployment.</p>
+                        </article>
+                        <article class="card compact">
+                            <h3>Containers and cloud</h3>
+                            <p>Docker, with foundational experience on AWS, GCP and Azure.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Projects</h2>
+                    <p>Systems I'm building and have built.</p>
+                </div>
+
+                <div class="projects">
+                    <article class="card project">
+                        <div class="project-head">
+                            <h3>SACCO Management System</h3>
+                            <span class="tag tag-progress">In progress</span>
+                        </div>
+                        <p>A system for managing the day to day operations of a savings and credit cooperative (SACCO).</p>
+                        <!-- Once you settle the tech stack, add: <ul class="skills" aria-label="Technologies"><li>...</li></ul> -->
+                        <details class="more">
+                            <summary>Under the hood</summary>
+                            <p>I'm starting with the architecture and the experience for both staff and members. More details will appear here as it takes shape.</p>
+                        </details>
+                        <!-- Replace the link below with your repository -->
+                        <a class="btn btn-quiet btn-small" href="https://github.com/your-username/sacco-management-system" target="_blank" rel="noopener">View on GitHub</a>
+                    </article>
+
+                    <article class="card project">
+                        <div class="project-head">
+                            <h3>School Management System</h3>
+                            <span class="tag tag-done">Backend complete</span>
+                        </div>
+                        <p>The backend API for a school management system, built with a layered, clean architecture.</p>
+                        <ul class="skills" aria-label="Technologies">
+                            <li>C#</li>
+                            <li>ASP.NET Core</li>
+                            <li>Web API</li>
+                        </ul>
+                        <details class="more">
+                            <summary>Under the hood</summary>
+                            <p>Controllers handle requests, services hold the business rules, repositories handle data access, and DTOs keep the API separate from the database models.</p>
+                        </details>
+                        <!-- Replace the link below with your repository -->
+                        <a class="btn btn-quiet btn-small" href="https://github.com/your-username/school-management-system" target="_blank" rel="noopener">View on GitHub</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="section band" id="contact">
+            <div class="container narrow">
+                <div class="section-head">
+                    <h2>Let's talk</h2>
+                    <p>I'm open to collaborations and new opportunities. Email is quickest, or send a message below.</p>
+                </div>
+
+                <form class="card form-card" id="contactForm" data-to="josephaurelianbusinge@gmail.com">
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Send message</button>
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <!-- Replace both links with your own profiles -->
+                    <a class="btn btn-quiet btn-small" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+                    <a class="btn btn-quiet btn-small" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Joseph Aurelian Businge</span>
+        <a class="text-link" href="#home">Back to top</a>
+    </footer>
+</body>
+</html>
